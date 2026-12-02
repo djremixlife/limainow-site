@@ -7,7 +7,7 @@ export const site = {
   addressZh: '越南胡志明市第七郡',
   tagline: '台灣品牌進越南的行銷與落地夥伴',
   description:
-    'Limainow 是在胡志明市的台越團隊，全中文溝通，幫台灣品牌與企業處理越南開店、公司設立、網站、數位行銷與影像製作。',
+    'Limainow 是胡志明市的台越行銷團隊，幫台灣品牌經營越南社群、網站、攝影影片與活動，也協助越南開店與公司設立。',
 };
 
 export const nav = [
