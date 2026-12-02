@@ -52,7 +52,7 @@ const creative = services.filter((s) => s.group === 'creative');
         ))}
       </div>
       <p style="margin-top:28px" class="muted">
-        另有創意製作：
+        另有創意製作與活動：
         {creative.map((s, i) => (<><a href={`/${s.slug}/`}>{s.title}</a>{i < creative.length - 1 ? '、' : ''}</>))}
       </p>
     </div>
