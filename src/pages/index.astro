@@ -44,21 +44,21 @@ const creative = services.filter((s) => s.group === 'creative');
       <div class="grid grid-2 tiles" style="margin-top:36px">
         {top.map((s, i) => (
           <a class="tile" href={`/${s.slug}/`}>
-            <span class="num">0{i + 1}・{groups[s.group].label}</span>
+            <span class="num"><b>0{i + 1}</b>{groups[s.group].label}</span>
             <h3>{s.title}</h3>
             <p>{s.summary}</p>
             <span class="link-arrow">了解內容與費用</span>
           </a>
         ))}
       </div>
-      <p style="margin-top:28px" class="muted">
+      <p class="muted more-line">
         另有創意製作與活動：
         {creative.map((s, i) => (<><a href={`/${s.slug}/`}>{s.title}</a>{i < creative.length - 1 ? '、' : ''}</>))}
       </p>
     </div>
   </section>
 
-  <section class="section-alt">
+  <section class="section-dark">
     <div class="wrap">
       <p class="eyebrow">Why Limainow</p>
       <h2>為什麼找我們</h2>
