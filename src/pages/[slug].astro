@@ -51,6 +51,13 @@ if (s.faq?.length) {
     <div class="narrow">
       {s.intro.map((p) => <p>{p}</p>)}
     </div>
+    {s.photos && (
+      <div class="wrap photos two">
+        {s.photos.map((ph) => (
+          <figure class="photo"><img src={ph.src} alt={ph.alt} loading="lazy" width="1280" height="720" /><figcaption>{ph.caption}</figcaption></figure>
+        ))}
+      </div>
+    )}
   </section>
 
   <section class="section-alt">

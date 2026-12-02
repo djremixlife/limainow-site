@@ -153,6 +153,11 @@ a.tile:hover h3 { color: var(--gold-ink); }
 .faq details p { margin: 12px 0 0; color: var(--ink-2); }
 
 /* ---------- portfolio ---------- */
+.photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.photos.two { grid-template-columns: repeat(2, 1fr); margin-top: 48px; }
+.photo { margin: 0; }
+.photo img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--navy); box-shadow: 8px 8px 0 var(--navy); display: block; }
+.photo figcaption { margin-top: 18px; padding-left: 12px; border-left: 2px solid var(--gold); color: var(--mut); font-size: .92rem; }
 .works { gap: 32px; }
 .work { text-decoration: none; }
 .work .shot { overflow: hidden; border: 1px solid var(--navy); background: var(--bg-2); box-shadow: 8px 8px 0 var(--navy); margin: 0 8px 8px 0; }
@@ -206,7 +211,7 @@ a.tile:hover h3 { color: var(--gold-ink); }
   .hero { padding: 64px 0 72px; }
   .hero h1 { font-size: 1.6rem; }
   .hero-map { opacity: .28; width: 100%; right: -35%; }
-  .grid-3, .grid-2, .steps, .footer-grid { grid-template-columns: 1fr; }
+  .grid-3, .grid-2, .steps, .footer-grid, .photos, .photos.two { grid-template-columns: 1fr; }
   .steps::before { display: none; }
   .stats { grid-template-columns: 1fr 1fr; }
   .stats > div { padding: 22px 0 22px 22px; border-bottom: 1px solid var(--navy-line); }

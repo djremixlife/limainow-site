@@ -13,6 +13,7 @@ export type Service = {
   forWho: string[];
   price: string;
   faq?: { q: string; a: string }[];
+  photos?: { src: string; alt: string; caption: string }[];
 };
 
 export const groups = {
@@ -143,6 +144,10 @@ export const services: Service[] = [
     ],
     forWho: ['在越南有工廠、需要對外介紹產能的製造業', '要做越南網站或型錄、需要一批新照片的公司'],
     price: '平面形象拍攝 NT$15,000 起／半日；工廠影像拍攝 NT$30,000 起／日；活動攝影 NT$15,000 起／半日。',
+    photos: [
+      { src: '/images/vietnam/brand-event-host.webp', alt: '越南品牌活動現場，主持人與來賓在舞台背板前', caption: '品牌活動攝影' },
+      { src: '/images/vietnam/brand-event-room.webp', alt: '越南品牌活動會場，講台、座位與花藝布置', caption: '活動會場紀錄' },
+    ],
   },
   {
     slug: 'video',
@@ -162,6 +167,10 @@ export const services: Service[] = [
     ],
     forWho: ['要在越南招商或找通路、需要形象片的企業', '要經營越南社群、需要持續產出短影音的品牌'],
     price: '依片長、拍攝天數與剪輯需求報價。',
+    photos: [
+      { src: '/images/vietnam/stage-band.webp', alt: '越南晚會舞台上的樂團表演', caption: '晚會表演錄影' },
+      { src: '/images/vietnam/stage-singer.webp', alt: '越南晚會舞台上的歌手表演', caption: '舞台表演錄影' },
+    ],
   },
   {
     slug: 'musicmake',
@@ -199,6 +208,10 @@ export const services: Service[] = [
     ],
     forWho: ['要在越南辦開幕、記者會或發表會的品牌', '要辦客戶活動、經銷商大會，需要在地團隊執行的企業'],
     price: '活動攝影 NT$15,000 起／半日；控場與主持翻譯另案報價，其他依活動規模報價。',
+    photos: [
+      { src: '/images/vietnam/groundbreaking-guests.webp', alt: '越南物流園區動工典禮，貴賓在紅白帳篷下觀禮', caption: '物流園區動工典禮' },
+      { src: '/images/vietnam/tourism-seminar.webp', alt: '越南台灣觀光推廣活動會場，綠植牆舞台與投影', caption: '台灣觀光推廣活動' },
+    ],
   },
 ];
 
