@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import { services, groups, type Service } from '../data/services';
+import { site } from '../data/site';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const related = services.filter((x) => x.group === s.group && x.slug !== s.slug);
+const url = `${site.url}/${s.slug}/`;
+const jsonLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: s.title,
+    description: s.summary,
+    url,
+    areaServed: 'VN',
+    provider: { '@type': 'ProfessionalService', name: site.fullName, url: site.url },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首頁', item: site.url + '/' },
+      { '@type': 'ListItem', position: 2, name: '服務項目', item: site.url + '/service-items/' },
+      { '@type': 'ListItem', position: 3, name: s.title, item: url },
+    ],
+  },
+];
+if (s.faq?.length) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  });
+}
+---
+<Base title={s.seoTitle} noSuffix description={`${s.summary}${s.intro[1] ?? ''}`.slice(0, 150)} jsonLd={jsonLd}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="/">首頁</a> / <a href="/service-items/">服務項目</a> / {s.title}</p>
+      <p class="eyebrow">{groups[s.group].label}</p>
+      <h1>{s.title}</h1>
+      <p class="lead">{s.summary}</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="narrow">
+      {s.intro.map((p) => <p>{p}</p>)}
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap">
+      <h2>服務內容</h2>
+      <div class="grid grid-2 tiles" style="margin-top:32px">
+        {s.includes.map((i) => (
+          <div class="tile"><h3>{i.name}</h3><p>{i.desc}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid grid-2" style="gap:48px">
+      <div>
+        <h2>適合誰</h2>
+        <ul class="check-list">{s.forWho.map((w) => <li>{w}</li>)}</ul>
+        {s.notIncluded && (
+          <>
+            <h3 style="margin-top:32px">不在服務範圍內</h3>
+            <ul class="check-list x-list">{s.notIncluded.map((w) => <li>{w}</li>)}</ul>
+          </>
+        )}
+      </div>
+      <div>
+        <h2>費用</h2>
+        <div class="price-box">
+          <p>{s.price}</p>
+          <p class="muted" style="margin:0">每個案子的需求不同，實際費用會在了解需求後報價討論，以報價單為準。</p>
+        </div>
+        <p style="margin-top:24px"><a class="btn btn-dark" href="/contact-us/">詢問這項服務</a></p>
+      </div>
+    </div>
+  </section>
+
+  {s.faq && (
+    <section class="section-alt">
+      <div class="narrow faq">
+        <h2>常見問題</h2>
+        {s.faq.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+      </div>
+    </section>
+  )}
+
+  {related.length > 0 && (
+    <section>
+      <div class="wrap">
+        <h2>相關服務</h2>
+        <div class="grid grid-3 tiles" style="margin-top:32px">
+          {related.map((r) => (
+            <a class="tile" href={`/${r.slug}/`}><h3>{r.title}</h3><p>{r.summary}</p></a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section-dark cta dots">
+    <div class="narrow">
+      <h2>想知道你的案子大概要多少？</h2>
+      <p>填寫表單，我們會回覆可行性與費用區間。</p>
+      <a class="btn" href="/contact-us/">填寫詢問表單</a>
+    </div>
+  </section>
+</Base>

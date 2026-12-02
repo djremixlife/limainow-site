@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { works } from '../data/works';
+---
+<Base title="案例分享" description="Limainow 的網站設計作品：品牌形象網站、企業網站、電商網站與內容網站。">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Portfolio</p>
+      <h1>案例分享</h1>
+      <p class="lead">我們做過的網站作品，涵蓋品牌、企業、電商與內容網站。</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap grid grid-3 works">
+      {works.map((w) => (
+        <div class="work">
+          <div class="shot"><img src={w.image} alt={`${w.name} 網站畫面`} loading="lazy" width="1200" height="750" /></div>
+          <div class="work-body">
+            <h3>{w.name}</h3>
+            <p class="muted">{w.desc}</p>
+            {w.tags.map((t) => <span class="tag">{t}</span>)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="section-dark cta dots">
+    <div class="narrow">
+      <h2>想做一個越南客人看得懂的網站？</h2>
+      <a class="btn" href="/web-design/">看網頁設計服務</a>
+    </div>
+  </section>
+</Base>

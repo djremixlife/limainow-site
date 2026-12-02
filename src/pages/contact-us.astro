@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+// FILLOUT_ID 空白＝還沒決定用哪份表單，先顯示 Email。
+const FILLOUT_ID = '';
+---
+<Base title="聯絡我們" description="告訴我們你在越南想做的事，我們會回覆可行性與費用區間。Email：service@limainow-studio.com">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1>聯絡我們</h1>
+      <p class="lead">告訴我們你的產品、想在越南做的事與預算範圍，我們會回覆可行性與費用區間。</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap grid grid-2" style="gap:40px;align-items:start">
+      <div>
+        {FILLOUT_ID ? (
+          <div class="form-wrap">
+            <div style="width:100%;height:600px" data-fillout-id={FILLOUT_ID} data-fillout-embed-type="standard" data-fillout-inherit-parameters data-fillout-dynamic-resize data-src="limainow"></div>
+            <script is:inline src="https://server.fillout.com/embed/v1/" async></script>
+          </div>
+        ) : (
+          <div class="contact-box">
+            <h2 style="font-size:1.3rem">Email 聯絡</h2>
+            <p><a class="link-arrow" href={`mailto:${site.email}`}>{site.email}</a></p>
+            <p class="muted" style="margin:0">信裡請附上：公司或品牌名稱、想做的服務、預計時程與預算範圍。</p>
+          </div>
+        )}
+      </div>
+      <div>
+        <h2 style="font-size:1.3rem">聯絡前可以先準備</h2>
+        <ul class="check-list">
+          <li>你的產品或服務是什麼、在台灣的經營狀況</li>
+          <li>想在越南達成什麼：開店、設公司、找通路、做網站或社群</li>
+          <li>預計的時程與預算範圍</li>
+        </ul>
+        <h2 style="font-size:1.3rem;margin-top:32px">辦公室</h2>
+        <p class="muted">{site.addressZh}<br />{site.address}</p>
+      </div>
+    </div>
+  </section>
+</Base>

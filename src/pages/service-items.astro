@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { services, groups } from '../data/services';
+const order = ['landing', 'digital', 'creative'] as const;
+---
+<Base title="服務項目" description="Limainow 的服務：越南開店顧問、公司設立與商業服務、網頁設計、數位行銷、平面設計、商業攝影、影片拍攝與音樂製作。">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h1>服務項目</h1>
+      <p class="lead">從在越南落地，到讓越南客人找到你。每項服務都可以單獨委託，也可以整合成一個專案。</p>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      {order.map((g) => (
+        <div class="group-block">
+          <div class="group-head"><h2>{groups[g].label}</h2><span class="muted">{groups[g].desc}</span></div>
+          <div class="grid grid-2 tiles">
+            {services.filter((s) => s.group === g).map((s) => (
+              <a class="tile" href={`/${s.slug}/`}>
+                <h3>{s.title}</h3>
+                <p>{s.summary}</p>
+                <span class="link-arrow">了解內容與費用</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="section-dark cta dots">
+    <div class="narrow">
+      <h2>不確定需要哪一項？</h2>
+      <p>直接告訴我們你想在越南做什麼，我們幫你判斷。</p>
+      <a class="btn" href="/contact-us/">填寫詢問表單</a>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import { services, groups } from '../data/services';
+import { works } from '../data/works';
+import { site } from '../data/site';
+
+const featured = ['vietnam-shop-consultant', 'vietnam-business-services', 'web-design', 'digital-marketing'];
+const top = featured.map((s) => services.find((x) => x.slug === s)!);
+const creative = services.filter((s) => s.group === 'creative');
+---
+<Base title="Limainow 越南整合行銷｜台灣品牌進越南的行銷與落地夥伴" noSuffix description={site.description}>
+  <section class="hero dark dots">
+    <svg class="hero-map" viewBox="0 0 600 640" fill="none" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path d="M300 120 C 330 150 340 190 320 230 C 300 270 270 300 280 350 C 290 400 340 430 330 480 C 322 520 290 545 268 560" stroke="#2c4475" stroke-width="22" stroke-linecap="round" opacity=".7" />
+      <circle cx="470" cy="90" r="7" fill="#c9a24a" />
+      <text x="486" y="95" fill="#e3c780" font-size="15" font-family="Noto Sans TC, sans-serif">台北 TAIPEI</text>
+      <circle cx="270" cy="555" r="9" fill="#c9a24a" />
+      <circle cx="270" cy="555" r="22" stroke="#c9a24a" opacity=".5" />
+      <circle cx="270" cy="555" r="38" stroke="#c9a24a" opacity=".2" />
+      <text x="300" y="560" fill="#e3c780" font-size="15" font-family="Noto Sans TC, sans-serif">胡志明市 HCMC</text>
+      <path d="M470 90 C 520 260 420 470 278 548" stroke="#c9a24a" stroke-width="1.6" stroke-dasharray="5 7" />
+    </svg>
+    <div class="wrap">
+      <p class="eyebrow">Taiwan → Vietnam</p>
+      <h1>台灣品牌進越南，<br />你在<em>胡志明市</em>的中文團隊。</h1>
+      <p class="lead">開店、公司設立、網站與數位行銷。我們在越南第七郡，用中文跟你溝通，用越南文跟市場溝通。</p>
+      <div class="actions">
+        <a class="btn" href="/contact-us/">聊聊你的越南計畫</a>
+        <a class="btn btn-ghost" href="/service-items/">看所有服務 →</a>
+      </div>
+    </div>
+  </section>
+  <div class="stats">
+    <div><b>第七郡</b><span>辦公室在胡志明市</span></div>
+    <div><b>中・越</b><span>雙語團隊、全中文溝通</span></div>
+    <div><b>2018</b><span>起經營越南市場</span></div>
+    <div><b>8 項</b><span>從落地到行銷的服務</span></div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">What we do</p>
+      <h2>我們最常被找來做的事</h2>
+      <div class="grid grid-2 tiles" style="margin-top:36px">
+        {top.map((s, i) => (
+          <a class="tile" href={`/${s.slug}/`}>
+            <span class="num">0{i + 1}・{groups[s.group].label}</span>
+            <h3>{s.title}</h3>
+            <p>{s.summary}</p>
+            <span class="link-arrow">了解內容與費用</span>
+          </a>
+        ))}
+      </div>
+      <p style="margin-top:28px" class="muted">
+        另有創意製作：
+        {creative.map((s, i) => (<><a href={`/${s.slug}/`}>{s.title}</a>{i < creative.length - 1 ? '、' : ''}</>))}
+      </p>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap">
+      <p class="eyebrow">Why Limainow</p>
+      <h2>為什麼找我們</h2>
+      <div class="grid grid-3 gap" style="margin-top:36px">
+        <div class="feature">
+          <h3>人在越南</h3>
+          <p class="muted">團隊在胡志明市第七郡，看點、跑流程、見廠商都能就近處理，不是隔海遙控。</p>
+        </div>
+        <div class="feature">
+          <h3>全中文溝通</h3>
+          <p class="muted">台灣成員對你、越南成員對在地，你不需要懂越南文，也看得懂每一步的進度與成果。</p>
+        </div>
+        <div class="feature">
+          <h3>先講清楚再開始</h3>
+          <p class="muted">第一次聯絡會先告訴你可不可行、大概多少錢、要多久。做不到的事，我們會直接說。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2>合作流程</h2>
+      <div class="steps" style="margin-top:36px">
+        <div class="step"><h3>填寫詢問</h3><p class="muted">告訴我們你的產品、目標與預算範圍。</p></div>
+        <div class="step"><h3>初步回覆</h3><p class="muted">我們回覆可行性與費用區間。</p></div>
+        <div class="step"><h3>確認範圍</h3><p class="muted">討論細節、確認報價與時程。</p></div>
+        <div class="step"><h3>執行與回報</h3><p class="muted">定期回報進度，用中文看懂成果。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="wrap">
+      <p class="eyebrow">Selected work</p>
+      <h2>網站作品</h2>
+      <div class="grid grid-3 works" style="margin-top:36px">
+        {works.slice(0, 3).map((w) => (
+          <div class="work">
+            <div class="shot"><img src={w.image} alt={`${w.name} 網站畫面`} loading="lazy" width="1200" height="750" /></div>
+            <div class="work-body"><h3>{w.name}</h3><p class="muted">{w.desc}</p></div>
+          </div>
+        ))}
+      </div>
+      <p style="margin-top:28px"><a class="link-arrow" href="/portfolio/">看全部作品</a></p>
+    </div>
+  </section>
+
+  <section class="section-dark cta dots">
+    <div class="narrow">
+      <h2>想進越南市場，不知道從哪開始？</h2>
+      <p>先告訴我們你的狀況，我們會回覆可行性與費用區間。</p>
+      <a class="btn" href="/contact-us/">填寫詢問表單</a>
+    </div>
+  </section>
+</Base>
