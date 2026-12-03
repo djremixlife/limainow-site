@@ -2,11 +2,14 @@
 import Base from '../layouts/Base.astro';
 import { services, groups, type Service } from '../data/services';
 import { site } from '../data/site';
+import { casesFor } from '../data/cases';
+import CaseGrid from '../components/CaseGrid.astro';
 
 export function getStaticPaths() {
   return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
 }
 const { s } = Astro.props as { s: Service };
+const relatedCases = casesFor(s.slug);
 const related = services.filter((x) => x.group === s.group && x.slug !== s.slug);
 const url = `${site.url}/${s.slug}/`;
 const jsonLd: Record<string, unknown>[] = [
@@ -112,6 +115,15 @@ if (s.faq?.length) {
             <a class="tile" href={`/${r.slug}/`}><h3>{r.title}</h3><p>{r.summary}</p></a>
           ))}
         </div>
+      </div>
+    </section>
+  )}
+
+  {relatedCases.length > 0 && (
+    <section class="section-alt">
+      <div class="wrap">
+        <h2>相關案例</h2>
+        <CaseGrid items={relatedCases} />
       </div>
     </section>
   )}

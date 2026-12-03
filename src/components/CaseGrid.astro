@@ -1,0 +1,18 @@
+---
+import type { Case } from '../data/cases';
+const { items } = Astro.props as { items: Case[] };
+---
+<div class="grid grid-3 works" style="margin-top:36px">
+  {items.map((c) => (
+    <figure class="work case">
+      <div class:list={['shot', { contain: c.contain, left: c.left }]}>
+        <img src={`/images/cases/${c.img}.jpg`} alt={`${c.name}：${c.desc}`} loading="lazy" width="1200" height="750" />
+      </div>
+      <figcaption class="work-body">
+        <span class="tag">{c.type}</span>
+        <h3>{c.name}</h3>
+        <p class="muted">{c.desc}</p>
+      </figcaption>
+    </figure>
+  ))}
+</div>

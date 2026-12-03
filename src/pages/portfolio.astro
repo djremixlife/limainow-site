@@ -1,17 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
 import { works } from '../data/works';
+import { cases } from '../data/cases';
+import CaseGrid from '../components/CaseGrid.astro';
 ---
-<Base title="案例分享" description="Limainow 的網站設計作品：品牌形象網站、企業網站、電商網站與內容網站。">
+<Base title="案例分享" description="Limainow 的越南活動、品牌行銷案例與網站作品。">
   <section class="page-hero">
     <div class="wrap">
       <p class="eyebrow">Portfolio</p>
       <h1>案例分享</h1>
-      <p class="lead">我們做過的網站作品，涵蓋品牌、企業、電商與內容網站。</p>
+      <p class="lead">在越南辦過的活動、做過的品牌行銷，以及網站作品。</p>
     </div>
   </section>
   <section>
-    <div class="wrap grid grid-3 works">
+    <div class="wrap">
+      <h2>活動與品牌行銷</h2>
+      <CaseGrid items={cases} />
+    </div>
+  </section>
+  <section class="section-alt">
+    <div class="wrap">
+    <h2>網站作品</h2>
+    <div class="grid grid-3 works" style="margin-top:36px">
       {works.map((w) => (
         <div class="work">
           <div class="shot"><img src={w.image} alt={`${w.name} 網站畫面`} loading="lazy" width="1200" height="750" /></div>
@@ -22,6 +32,7 @@ import { works } from '../data/works';
           </div>
         </div>
       ))}
+    </div>
     </div>
   </section>
   <section class="section-dark cta dots">

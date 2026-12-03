@@ -227,3 +227,12 @@ a.tile:hover h3 { color: var(--gold-ink); }
   .site-nav .nav-cta { width: auto; margin-top: 10px; padding: 10px 22px; }
   .nav-toggle:checked ~ .site-nav { display: flex; }
 }
+
+/* 行銷與活動案例（照片卡，沿用作品卡的深藍錯位框） */
+.work.case { margin: 0; }
+.work.case img { aspect-ratio: 16 / 10; object-position: center 30%; }
+.work.case .shot.left img { object-position: left center; }
+.work.case .shot.contain { background: #fff; }
+.work.case .shot.contain img { object-fit: contain; }
+.work.case:hover img { transform: none; }
+.work.case .tag { margin: 0 0 8px; }
