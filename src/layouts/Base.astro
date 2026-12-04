@@ -53,6 +53,27 @@ const ldList = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) 
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
     {ldList.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
+    {import.meta.env.PUBLIC_NOINDEX !== '1' && (
+      <>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.ga}`}></script>
+        <script is:inline define:vars={{ ga: site.ga }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          gtag('js', new Date());
+          gtag('config', ga);
+          // LINE／Email／電話連結被點，記成 line_click／email_click／phone_click
+          document.addEventListener('click', function (e) {
+            var a = e.target.closest ? e.target.closest('a[href]') : null;
+            if (!a) return;
+            var h = a.getAttribute('href') || '', n = null;
+            if (/line\.me|lin\.ee/i.test(h)) n = 'line_click';
+            else if (/^mailto:/i.test(h)) n = 'email_click';
+            else if (/^tel:/i.test(h)) n = 'phone_click';
+            if (n) gtag('event', n, { link_url: h });
+          }, true);
+        </script>
+      </>
+    )}
   </head>
   <body>
     <a class="skip" href="#main">跳到主要內容</a>

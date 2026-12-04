@@ -3,6 +3,7 @@ export const site = {
   fullName: 'Limainow 越南整合行銷',
   url: 'https://limainow-studio.com',
   email: 'service@limainow-studio.com',
+  ga: 'G-CCV8XVWX8K', // GA4 資源 limainow-studio.com（帳戶 VnSpeedUp，2026-12-04 建；舊 WordPress 站也掛同一個）
   address: 'Quận 7, Hồ Chí Minh, Việt Nam',
   addressZh: '越南胡志明市第七郡',
   tagline: '台灣品牌進越南的行銷與落地夥伴',
