@@ -183,6 +183,9 @@ a.tile:hover h3 { color: var(--gold-ink); }
 .cta h2 { margin-bottom: 0.4em; }
 .cta p { color: var(--on-dark-mut); }
 .cta .btn { margin-top: 14px; }
+/* 兩段深色區塊相連時（例如關於我們），中間不要留兩倍空白 */
+.section-dark:has(+ .section-dark) { padding-bottom: 40px; }
+.section-dark + .section-dark { padding-top: 40px; }
 
 /* ---------- blog ---------- */
 .post-list { list-style: none; padding: 0; margin: 0; }
