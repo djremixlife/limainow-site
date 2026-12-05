@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { site, nav } from '../data/site';
+import { services } from '../data/services';
 
 interface Props {
   title: string;
@@ -105,23 +106,23 @@ const ldList = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) 
       <div class="wrap footer-grid">
         <div>
           <img src="/images/logo-light.png" alt="LIMAINOW" width="140" height="15" class="footer-logo" />
-        </div>
-        <div>
-          <p class="footer-h">服務</p>
-          <ul>
-            <li><a href="/vietnam-shop-consultant/">越南開店顧問</a></li>
-            <li><a href="/vietnam-business-services/">越南商業服務</a></li>
-            <li><a href="/web-design/">網頁設計</a></li>
-            <li><a href="/digital-marketing/">數位行銷</a></li>
-            <li><a href="/service-items/">所有服務</a></li>
+          <ul class="footer-contact">
+            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li>{site.addressZh}</li>
           </ul>
         </div>
         <div>
-          <p class="footer-h">聯絡</p>
+          <p class="footer-h">服務項目</p>
+          <ul class="footer-2col">
+            {services.map((s) => <li><a href={`/${s.slug}/`}>{s.title}</a></li>)}
+            <li><a href="/contact-us/">其他越南行銷合作</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">了解更多</p>
           <ul>
-            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-            <li>{site.addressZh}</li>
-            <li><a href="/contact-us/">填寫詢問表單</a></li>
+            {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            <li><a href="/contact-us/">聯絡我們</a></li>
           </ul>
         </div>
       </div>
