@@ -24,7 +24,7 @@ const creative = services.filter((s) => s.group === 'creative');
     </svg>
     <div class="wrap">
       <p class="eyebrow">Taiwan → Vietnam</p>
-      <h1>台灣品牌進越南，<br />你在<em>胡志明市</em>的團隊。</h1>
+      <h1>台灣品牌進越南，<br />你的<em>在地</em>團隊。</h1>
       <p class="lead">越南社群經營、網站、攝影影片與活動執行。</p>
       <div class="actions">
         <a class="btn" href="/contact-us/">聊聊你的越南計畫</a>
@@ -35,17 +35,17 @@ const creative = services.filter((s) => s.group === 'creative');
   <div class="stats">
     <div><b>台越團隊</b><span>台灣、越南成員一起執行</span></div>
     <div><b>2019</b><span>起經營越南市場</span></div>
-    <div><b>線上合作</b><span>先用書信了解需求</span></div>
+    <div><b>線上線下</b><span>社群、網站到活動現場</span></div>
   </div>
 
   <section>
     <div class="wrap">
       <p class="eyebrow">What we do</p>
-      <h2>我們最常被找來做的事</h2>
+      <h2>服務項目</h2>
       <div class="grid grid-2 tiles" style="margin-top:36px">
         {top.map((s, i) => (
           <a class="tile" href={`/${s.slug}/`}>
-            <span class="num"><b>0{i + 1}</b>{groups[s.group].label}</span>
+            <span class="num">{groups[s.group].label}</span>
             <h3>{s.title}</h3>
             <p>{s.summary}</p>
             <span class="link-arrow">看服務內容</span>
@@ -66,7 +66,7 @@ const creative = services.filter((s) => s.group === 'creative');
       <div class="grid grid-3 gap" style="margin-top:36px">
         <div class="feature">
           <h3>人在越南</h3>
-          <p class="muted">團隊在胡志明市，看點、跑流程、見廠商都能就近處理。</p>
+          <p class="muted">團隊在越南，看點、跑流程、見廠商都能在當地處理。</p>
         </div>
         <div class="feature">
           <h3>線上線下都做</h3>
