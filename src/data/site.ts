@@ -7,7 +7,7 @@ export const site = {
   address: 'Quận 7, Hồ Chí Minh, Việt Nam',
   addressZh: '越南胡志明市第七郡',
   facebook: 'https://www.facebook.com/limainowmarketing',
-  line: '', // 官方 LINE：等 Andy 給連結，空字串時頁尾不顯示
+  line: 'https://line.me/R/ti/p/@301tvhqy', // 官方 LINE ID @301tvhqy（Andy 12/8 給）
   tagline: '台灣品牌進越南的行銷與落地夥伴',
   description:
     'Limainow 2019 年起在胡志明市，幫台灣品牌經營越南社群、網站、攝影影片與活動，也協助越南開店與公司設立；台灣、越南兩地都可簽約。',
