@@ -6,12 +6,12 @@ const { items } = Astro.props as { items: Case[] };
   {items.map((c) => (
     <figure class="work case">
       <div class:list={['shot', { contain: c.contain, left: c.left }]}>
-        <img src={c.img} alt={`${c.name}：${c.desc}`} loading="lazy" width="1200" height="750" />
+        <img src={c.img} alt={`${c.name}：${c.desc.replaceAll('\u200b', '')}`} loading="lazy" width="1200" height="750" />
       </div>
       <figcaption class="work-body">
         <span class="tag">{c.type}</span>
         <h3>{c.name}</h3>
-        <p class="muted">{c.desc}</p>
+        <p class="muted" style={c.desc.includes('\u200b') ? 'word-break:keep-all;overflow-wrap:anywhere' : undefined}>{c.desc}</p>
       </figcaption>
     </figure>
   ))}
