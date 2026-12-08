@@ -242,10 +242,15 @@ a.tile:hover h3 { color: var(--gold-ink); }
   .hero { padding: 64px 0 72px; }
   .hero h1 { font-size: 1.6rem; }
   .hero::after { background: rgba(11,26,48,.84); }
-  .svc-group { grid-template-columns: 1fr; gap: 4px; }
+  .svc-group { grid-template-columns: 1fr; gap: 12px; }
   .group-head { flex-direction: column; align-items: flex-start; gap: 4px; }
-  .svc-group a { grid-template-columns: 1fr auto; gap: 2px 16px; }
-  .svc-group a span { grid-column: 1; grid-row: 2; font-size: .92rem; }
+  /* 手機：分類改成小字標籤（無襯線＋前面金色短線），可點的服務改成淡灰卡片，一眼分得出哪些能按 */
+  .svc-group h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--sans); font-size: .82rem; font-weight: 500; letter-spacing: .16em; }
+  .svc-group h3::before { content: ''; width: 20px; height: 2px; background: var(--gold); }
+  .svc-group li + li { margin-top: 10px; }
+  .svc-group a { grid-template-columns: 1fr auto; gap: 2px 16px; padding: 16px 18px; background: var(--bg-2); }
+  .svc-group a b { font-size: 1.12rem; }
+  .svc-group a span { grid-column: 1; grid-row: 2; font-size: .92rem; line-height: 1.6; }
   .svc-group a::after { grid-row: 1 / span 2; align-self: center; }
   .grid-3, .grid-2, .steps, .footer-grid, .photos, .photos.two { grid-template-columns: 1fr; }
   .footer-grid { gap: 28px; }
