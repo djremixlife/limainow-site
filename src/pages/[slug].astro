@@ -40,7 +40,7 @@ if (s.faq?.length) {
   });
 }
 ---
-<Base title={s.seoTitle} noSuffix description={`${s.summary}${s.intro[1] ?? ''}`.slice(0, 150)} jsonLd={jsonLd}>
+<Base title={s.seoTitle} noSuffix description={`${s.summary}。${s.intro[1] ?? ''}`.slice(0, 150)} jsonLd={jsonLd}>
   <section class="page-hero">
     <div class="wrap">
       <p class="breadcrumb"><a href="/">首頁</a> / <a href="/service-items/">服務項目</a> / {s.title}</p>
@@ -130,7 +130,7 @@ if (s.faq?.length) {
   <section class="section-dark cta dots">
     <div class="narrow">
       <h2>想知道你的案子大概要多少？</h2>
-      <p>填寫表單，我們會回覆可行性與費用區間。</p>
+      <p>填寫表單，我們會回覆可行性與費用區間</p>
       <a class="btn" href="/contact-us/">填寫詢問表單</a>
     </div>
   </section>

@@ -7,7 +7,7 @@ const order = ['landing', 'digital', 'creative'] as const;
   <section class="page-hero">
     <div class="wrap">
       <h1>服務項目</h1>
-      <p class="lead">從在越南落地，到讓越南客人找到你。依你現在的階段，組合需要的服務。</p>
+      <p class="lead">從在越南落地，到讓越南客人找到，依階段組合需要的服務</p>
     </div>
   </section>
   <section>
@@ -15,7 +15,7 @@ const order = ['landing', 'digital', 'creative'] as const;
       {order.map((g) => (
         <div class="group-block">
           <div class="group-head"><h2>{groups[g].label}</h2><span class="muted">{groups[g].desc}</span></div>
-          <div class="grid grid-2 tiles">
+          <div class="grid grid-2 tiles svc-tiles">
             {services.filter((s) => s.group === g).map((s) => (
               <a class="tile" href={`/${s.slug}/`}>
                 <h3>{s.title}</h3>
@@ -31,7 +31,7 @@ const order = ['landing', 'digital', 'creative'] as const;
   <section class="section-dark cta dots">
     <div class="narrow">
       <h2>不確定需要哪一項？</h2>
-      <p>直接告訴我們你想在越南做什麼，我們幫你判斷。</p>
+      <p>直接告訴我們你想在越南做什麼，我們幫你判斷</p>
       <a class="btn" href="/contact-us/">填寫詢問表單</a>
     </div>
   </section>

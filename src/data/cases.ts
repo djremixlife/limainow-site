@@ -20,9 +20,9 @@ export interface Case {
 }
 
 export const cases: Case[] = [
-  { name: '中秋台灣夜市美食節', type: '活動執行', desc: '台商社團的中秋台灣夜市美食節活動。', img: '/images/vietnam/night-market-crowd.webp', services: ['event-planning'] },
-  { name: '台越觀光推廣交流晚宴', type: '活動執行', desc: '台越觀光推廣交流晚宴。', img: '/images/vietnam/tourism-seminar.webp', services: [] },
-  { name: '線上遊戲', type: '網紅行銷', desc: '線上遊戲的越南網紅行銷推廣。', img: '/images/cases/game-influencer.jpg', services: ['digital-marketing'] },
+  { name: '中秋台灣夜市美食節', type: '活動執行', desc: '台商社團的中秋台灣夜市美食節活動', img: '/images/vietnam/night-market-crowd.webp', services: ['event-planning'] },
+  { name: '台越觀光推廣交流晚宴', type: '活動執行', desc: '台越觀光推廣交流晚宴', img: '/images/vietnam/tourism-seminar.webp', services: [] },
+  { name: '線上遊戲', type: '網紅行銷', desc: '線上遊戲的越南網紅行銷推廣', img: '/images/cases/game-influencer.jpg', services: ['digital-marketing'] },
 ];
 
 export const casesFor = (slug: string) => cases.filter((c) => c.services.includes(slug));
