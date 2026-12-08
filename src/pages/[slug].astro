@@ -10,7 +10,9 @@ export function getStaticPaths() {
 }
 const { s } = Astro.props as { s: Service };
 const relatedCases = casesFor(s.slug);
-const related = services.filter((x) => x.group === s.group && x.slug !== s.slug);
+// 相關服務固定 3 張：先放同分類，不足再用其他服務補，避免只有 1 張、右邊整片空白
+const sameGroup = services.filter((x) => x.group === s.group && x.slug !== s.slug);
+const related = [...sameGroup, ...services.filter((x) => x.group !== s.group)].slice(0, 3);
 const url = `${site.url}/${s.slug}/`;
 const jsonLd: Record<string, unknown>[] = [
   {
@@ -40,7 +42,7 @@ if (s.faq?.length) {
   });
 }
 ---
-<Base title={s.seoTitle} noSuffix description={`${s.summary}。${s.intro[1] ?? ''}`.slice(0, 150)} jsonLd={jsonLd}>
+<Base bodyClass="svc-page" title={s.seoTitle} noSuffix description={`${s.summary}。${s.intro[1] ?? ''}`.slice(0, 150)} jsonLd={jsonLd}>
   <section class="page-hero">
     <div class="wrap">
       <p class="breadcrumb"><a href="/">首頁</a> / <a href="/service-items/">服務項目</a> / {s.title}</p>
@@ -109,9 +111,9 @@ if (s.faq?.length) {
     <section>
       <div class="wrap">
         <h2>相關服務</h2>
-        <div class="grid grid-3 tiles" style="margin-top:32px">
+        <div class="grid grid-3 tiles svc-tiles" style="margin-top:28px">
           {related.map((r) => (
-            <a class="tile" href={`/${r.slug}/`}><h3>{r.title}</h3><p>{r.summary}</p></a>
+            <a class="tile" href={`/${r.slug}/`}><h3>{r.title}</h3><p>{r.summary}</p><span class="link-arrow">看服務內容</span></a>
           ))}
         </div>
       </div>

@@ -92,6 +92,12 @@ section > .wrap > h2 { position: relative; }
 .page-hero .lead { color: var(--on-dark-mut); font-weight: 300; }
 .page-hero .eyebrow { color: var(--gold); }
 .page-hero + section { padding-top: 72px; }
+/* 服務內頁：段落間距縮小，避免頁面拉太長 */
+.svc-page .page-hero { padding: 64px 0 52px; }
+.svc-page main section { padding: 60px 0; }
+.svc-page main .page-hero + section { padding-top: 52px; }
+.svc-page main section.cta { padding: 72px 0; }
+.svc-page .photos.two { margin-top: 36px; }
 .breadcrumb { font-size: 0.85rem; color: var(--on-dark-mut); margin-bottom: 22px; }
 .breadcrumb a { text-decoration: none; }
 .breadcrumb a:hover { color: var(--gold-2); }
@@ -231,6 +237,8 @@ a.tile:hover h3 { color: var(--gold-ink); }
 @media (max-width: 900px) {
   body { font-size: 16px; }
   section { padding: 68px 0; }
+  .svc-page main section { padding: 44px 0; }
+  .svc-page main .page-hero + section { padding-top: 40px; }
   .hero { padding: 64px 0 72px; }
   .hero h1 { font-size: 1.6rem; }
   .hero::after { background: rgba(11,26,48,.84); }

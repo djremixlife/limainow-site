@@ -9,8 +9,9 @@ interface Props {
   image?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noSuffix?: boolean;
+  bodyClass?: string;
 }
-const { title, description = site.description, image = '/images/og-default.jpg', jsonLd, noSuffix = false } = Astro.props;
+const { title, description = site.description, image = '/images/og-default.jpg', jsonLd, noSuffix = false, bodyClass } = Astro.props;
 const fullTitle = noSuffix ? title : `${title}｜${site.fullName}`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL(image, site.url).href;
@@ -82,7 +83,7 @@ const ldList = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) 
       </>
     )}
   </head>
-  <body>
+  <body class={bodyClass}>
     <a class="skip" href="#main">跳到主要內容</a>
     <header class="site-header">
       <div class="wrap header-inner">
