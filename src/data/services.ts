@@ -27,7 +27,7 @@ export const services: Service[] = [
     slug: 'vietnam-shop-consultant',
     group: 'landing',
     title: '越南開店顧問',
-    seoTitle: '越南開店顧問｜台灣品牌在越南開店的選點、執照與開幕準備',
+    seoTitle: '越南開店顧問｜品牌在越南開店的選點、執照與開幕準備',
     summary: '協助避開越南開店常見陷阱',
     intro: [
       '在越南開店，最常見的狀況不是產品不好，而是租約、執照、裝修和人事這些「在地規則」踩了坑，錢花下去才發現走錯路。',
