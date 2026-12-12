@@ -40,6 +40,13 @@ const ldList = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) 
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {path === '/' && (
+      <>
+        <link rel="alternate" hreflang="zh-Hant" href={new URL('/', site.url).href} />
+        <link rel="alternate" hreflang="ja" href={new URL('/ja/', site.url).href} />
+        <link rel="alternate" hreflang="x-default" href={new URL('/', site.url).href} />
+      </>
+    )}
     {import.meta.env.PUBLIC_NOINDEX === '1' && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
@@ -126,6 +133,7 @@ const ldList = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) 
           <ul>
             {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
             <li><a href="/contact-us/">聯絡我們</a></li>
+            <li><a href="/ja/" lang="ja">日本語</a></li>
           </ul>
         </div>
       </div>

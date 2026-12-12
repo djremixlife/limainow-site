@@ -14,7 +14,7 @@ export const site = {
 };
 
 export const nav = [
-  { href: '/about-us/', label: '關於我們' },
+  { href: '/about-us/', label: '關於 Limainow' },
   { href: '/service-items/', label: '服務項目' },
   { href: '/portfolio/', label: '案例' },
   // 文章：還沒有文章，先不放選單（/blog/ 頁保留給舊網址轉址用）

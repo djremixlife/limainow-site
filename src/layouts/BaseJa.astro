@@ -1,0 +1,140 @@
+---
+// 日文版版型（2026-12-12）：只有一頁 /ja/，選單、頁尾都是日文，樣式沿用 global.css。
+// 中文首頁與日文頁互相標 hreflang（中文那邊寫在 Base.astro）。
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL('/images/og-default.jpg', site.url).href;
+
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Limainow',
+  url: canonical,
+  email: site.email,
+  logo: new URL('/images/logo-dark.png', site.url).href,
+  description,
+  foundingDate: '2019',
+  address: { '@type': 'PostalAddress', addressLocality: 'Quận 7', addressRegion: 'Hồ Chí Minh', addressCountry: 'VN' },
+  areaServed: ['VN', 'TW', 'JP'],
+  knowsLanguage: ['zh-TW', 'vi', 'ja'],
+};
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="ja" href={new URL('/ja/', site.url).href} />
+    <link rel="alternate" hreflang="zh-Hant" href={new URL('/', site.url).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/', site.url).href} />
+    {import.meta.env.PUBLIC_NOINDEX === '1' && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Limainow" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
+    {import.meta.env.PUBLIC_NOINDEX !== '1' && (
+      <>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.ga}`}></script>
+        <script is:inline define:vars={{ ga: site.ga }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          gtag('js', new Date());
+          gtag('config', ga);
+          // 跟中文版一樣：Email／LINE 被點記成 email_click／line_click
+          document.addEventListener('click', function (e) {
+            var a = e.target.closest ? e.target.closest('a[href]') : null;
+            if (!a) return;
+            var h = a.getAttribute('href') || '', n = null;
+            if (/line\.me|lin\.ee/i.test(h)) n = 'line_click';
+            else if (/^mailto:/i.test(h)) n = 'email_click';
+            if (n) gtag('event', n, { link_url: h, page_lang: 'ja' });
+          }, true);
+        </script>
+      </>
+    )}
+    <style is:global>
+      html[lang='ja'] {
+        --serif: 'Noto Serif JP', 'Hiragino Mincho ProN', serif;
+        --sans: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', system-ui, sans-serif;
+      }
+      html[lang='ja'] { scroll-padding-top: 88px; }
+      html[lang='ja'] h1 { word-break: keep-all; overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">メインコンテンツへ</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a href="/ja/" class="brand" aria-label="Limainow トップ">
+          <img src="/images/logo-light.png" alt="LIMAINOW" width="160" height="17" />
+        </a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" />
+        <label for="nav-toggle" class="nav-burger" aria-label="メニューを開く"><span></span></label>
+        <nav class="site-nav" aria-label="メインメニュー">
+          <a href="#about">Limainowについて</a>
+          <a href="#services">サービス</a>
+          <a href="#works">実績</a>
+          <a href="/" lang="zh-Hant">中文</a>
+          <a href="#contact" class="nav-cta">お問い合わせ</a>
+        </nav>
+      </div>
+    </header>
+    <script is:inline>
+      // 手機選單點了頁內連結就收起來
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('.site-nav a[href^="#"]') : null;
+        if (a) document.getElementById('nav-toggle').checked = false;
+      });
+    </script>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <img src="/images/logo-light.png" alt="LIMAINOW" width="140" height="15" class="footer-logo" />
+          <ul class="footer-contact">
+            <li><svg class="fc-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg><span class="fc-k">Email</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li><svg class="fc-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg><span class="fc-k">Facebook</span><a href={site.facebook} rel="noopener" target="_blank">Facebookページ</a></li>
+            <li><svg class="fc-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="fc-k">所在地</span><span lang="vi">{site.address}</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">ページ内リンク</p>
+          <ul>
+            <li><a href="#about">Limainowについて</a></li>
+            <li><a href="#services">サービス</a></li>
+            <li><a href="#works">実績</a></li>
+            <li><a href="#contact">お問い合わせ</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-h">言語</p>
+          <ul>
+            <li><a href="/" lang="zh-Hant">中文（繁體）</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap copyright">© 2019–{new Date().getFullYear()} Limainow Studio</div>
+    </footer>
+  </body>
+</html>
