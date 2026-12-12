@@ -4,7 +4,7 @@
 //   例外：政府單位（觀光處）可以具名，12/9 Andy 定
 // ③Rakuten、Yoya、Dwell 這種一般公司放 VnSpeedUp；遊戲網紅（星城 online）放 Limainow；Big Gaming 不放
 // ④觀光處晚宴、平陽中秋兩邊都可以放，但照片要不同：VnSpeedUp 用 Notion 那張大合照和「魔術師」影片截圖，
-//   Limainow 用自己 vietnam/ 裡的照片。化工集團（Drive「20240524_Chimei event」）歸 VnSpeedUp，這裡不用。
+//   Limainow 用自己 vietnam/ 裡的照片。化工集團、工廠攝影：12/12 Andy 改成兩站都放、寫法不同（不具名）；VnSpeedUp 用過 Drive「20240524_Chimei event」IMG_4944／4945，這裡要用別張。
 // 兩站各用哪些 Drive 影片，見記憶 limainow-rebuild.md。
 export interface Case {
   name: string;
