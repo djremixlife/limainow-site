@@ -1,0 +1,26 @@
+---
+import BaseJa from '../../../layouts/BaseJa.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blogJa', (p) => !p.data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) => d.toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Tokyo' });
+---
+<BaseJa title="ベトナム進出コラム｜Limainow" description="ホーチミンの現地チームLimainowが、ベトナム進出・マーケティングの実務で気をつけたいポイントをまとめています。">
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>ベトナム進出コラム</h1>
+      <p class="lead">ホーチミンの現場から、ベトナム進出・マーケティングの実務をお伝えします</p>
+    </div>
+  </section>
+  <section>
+    <div class="narrow">
+      <ul class="post-list">
+        {posts.map((p) => (
+          <li>
+            <a href={`/ja/blog/${p.id}/`}><h2>{p.data.title}</h2></a>
+            <p class="muted" style="margin:0">{fmt(p.data.date)}・{p.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseJa>

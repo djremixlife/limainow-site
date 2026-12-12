@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { site, nav } from '../data/site';
 import { services } from '../data/services';
+import { getCollection } from 'astro:content';
 
 interface Props {
   title: string;
@@ -16,6 +17,9 @@ const fullTitle = noSuffix ? title : `${title}｜${site.fullName}`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL(image, site.url).href;
 const path = Astro.url.pathname;
+// 有公開文章才在選單和頁尾放「文章」（12/12 Andy：先寫 1～2 篇再開）
+const hasPosts = (await getCollection('blog', (p) => !p.data.draft)).length > 0;
+const navItems = hasPosts ? [...nav, { href: '/blog/', label: '文章' }] : nav;
 
 const orgLd = {
   '@context': 'https://schema.org',
@@ -100,7 +104,7 @@ const ldList = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) 
         <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" />
         <label for="nav-toggle" class="nav-burger" aria-label="開啟選單"><span></span></label>
         <nav class="site-nav" aria-label="主選單">
-          {nav.map((n) => (
+          {navItems.map((n) => (
             <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
           ))}
           <a href="/contact-us/" class="nav-cta">聯絡我們</a>
@@ -131,7 +135,7 @@ const ldList = [orgLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) 
         <div>
           <p class="footer-h">了解更多</p>
           <ul>
-            {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            {navItems.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
             <li><a href="/contact-us/">聯絡我們</a></li>
             <li><a href="/ja/" lang="ja">日本語</a></li>
           </ul>

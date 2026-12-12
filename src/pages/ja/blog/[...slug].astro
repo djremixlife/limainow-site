@@ -1,0 +1,47 @@
+---
+import BaseJa from '../../../layouts/BaseJa.astro';
+import { getCollection, render } from 'astro:content';
+import { site } from '../../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blogJa', (p) => !p.data.draft);
+  return posts.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+const fmt = (d: Date) => d.toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Tokyo' });
+const mail = `mailto:${site.email}?subject=${encodeURIComponent('【お問い合わせ】ベトナム進出について（コラムより）')}`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  inLanguage: 'ja',
+  headline: p.data.title,
+  description: p.data.description,
+  datePublished: p.data.date.toISOString(),
+  dateModified: (p.data.updated ?? p.data.date).toISOString(),
+  author: { '@type': 'Organization', name: 'Limainow' },
+  publisher: { '@type': 'Organization', name: 'Limainow' },
+  mainEntityOfPage: `${site.url}/ja/blog/${p.id}/`,
+};
+---
+<BaseJa title={`${p.data.title}｜Limainow`} description={p.data.description} jsonLd={jsonLd}>
+  <article>
+    <section class="page-hero">
+      <div class="narrow">
+        <p class="breadcrumb"><a href="/ja/">トップ</a> / <a href="/ja/blog/">コラム</a></p>
+        <h1 style="font-size:clamp(1.6rem,3.4vw,2.3rem)">{p.data.title}</h1>
+        <p class="muted">{fmt(p.data.date)}{p.data.updated && `・更新 ${fmt(p.data.updated)}`}</p>
+      </div>
+    </section>
+    <section>
+      <div class="narrow prose"><Content /></div>
+    </section>
+  </article>
+  <section class="section-dark cta">
+    <div class="narrow">
+      <h2>ベトナム進出のご相談はこちら</h2>
+      <p>商品やサービス、ベトナムでやりたいことをメールでお知らせください</p>
+      <a class="btn" href={mail}>メールで相談する</a>
+    </div>
+  </section>
+</BaseJa>

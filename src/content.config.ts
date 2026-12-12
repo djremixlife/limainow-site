@@ -14,4 +14,16 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+// 日文文章（2026-12-12）：放 src/content/blog-ja/，網址 /ja/blog/<檔名>/，欄位跟中文一樣
+const blogJa = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog-ja' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, blogJa };

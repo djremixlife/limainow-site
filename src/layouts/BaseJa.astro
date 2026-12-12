@@ -3,14 +3,19 @@
 // 中文首頁與日文頁互相標 hreflang（中文那邊寫在 Base.astro）。
 import '../styles/global.css';
 import { site } from '../data/site';
+import { getCollection } from 'astro:content';
 
 interface Props {
   title: string;
   description: string;
+  jsonLd?: Record<string, unknown>;
 }
-const { title, description } = Astro.props;
+const { title, description, jsonLd } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL('/images/og-default.jpg', site.url).href;
+const hasPosts = (await getCollection('blogJa', (p) => !p.data.draft)).length > 0;
+// 文章頁的頁內連結要回到 /ja/ 首頁的區塊
+const h = Astro.url.pathname === '/ja/' ? '' : '/ja/';
 
 const orgLd = {
   '@context': 'https://schema.org',
@@ -34,9 +39,13 @@ const orgLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="ja" href={new URL('/ja/', site.url).href} />
-    <link rel="alternate" hreflang="zh-Hant" href={new URL('/', site.url).href} />
-    <link rel="alternate" hreflang="x-default" href={new URL('/', site.url).href} />
+    {Astro.url.pathname === '/ja/' && (
+      <>
+        <link rel="alternate" hreflang="ja" href={new URL('/ja/', site.url).href} />
+        <link rel="alternate" hreflang="zh-Hant" href={new URL('/', site.url).href} />
+        <link rel="alternate" hreflang="x-default" href={new URL('/', site.url).href} />
+      </>
+    )}
     {import.meta.env.PUBLIC_NOINDEX === '1' && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content="website" />
@@ -51,6 +60,7 @@ const orgLd = {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet" />
     <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     {import.meta.env.PUBLIC_NOINDEX !== '1' && (
       <>
         <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.ga}`}></script>
@@ -90,11 +100,12 @@ const orgLd = {
         <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" />
         <label for="nav-toggle" class="nav-burger" aria-label="メニューを開く"><span></span></label>
         <nav class="site-nav" aria-label="メインメニュー">
-          <a href="#about">Limainowについて</a>
-          <a href="#services">サービス</a>
-          <a href="#works">実績</a>
+          <a href={`${h}#about`}>Limainowについて</a>
+          <a href={`${h}#services`}>サービス</a>
+          <a href={`${h}#works`}>実績</a>
+          {hasPosts && <a href="/ja/blog/" aria-current={Astro.url.pathname.startsWith('/ja/blog/') ? 'page' : undefined}>コラム</a>}
           <a href="/" lang="zh-Hant">中文</a>
-          <a href="#contact" class="nav-cta">お問い合わせ</a>
+          <a href={`${h}#contact`} class="nav-cta">お問い合わせ</a>
         </nav>
       </div>
     </header>
@@ -121,10 +132,11 @@ const orgLd = {
         <div>
           <p class="footer-h">ページ内リンク</p>
           <ul>
-            <li><a href="#about">Limainowについて</a></li>
-            <li><a href="#services">サービス</a></li>
-            <li><a href="#works">実績</a></li>
-            <li><a href="#contact">お問い合わせ</a></li>
+            <li><a href={`${h}#about`}>Limainowについて</a></li>
+            <li><a href={`${h}#services`}>サービス</a></li>
+            <li><a href={`${h}#works`}>実績</a></li>
+            {hasPosts && <li><a href="/ja/blog/">コラム</a></li>}
+            <li><a href={`${h}#contact`}>お問い合わせ</a></li>
           </ul>
         </div>
         <div>
