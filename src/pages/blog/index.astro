@@ -4,17 +4,17 @@ import { getCollection } from 'astro:content';
 const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const fmt = (d: Date) => d.toLocaleDateString('zh-TW', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Taipei' });
 ---
-<Base title="越南市場文章" description="越南開店、公司設立、越南網站與數位行銷的實務文章，寫給準備進越南的台灣品牌與企業。">
+<Base title="越南市場觀察" description="越南開店、公司設立、越南網站與數位行銷的實務經驗，寫給準備進越南的品牌與企業。">
   <section class="page-hero">
     <div class="wrap">
-      <h1>越南市場文章</h1>
-      <p class="lead">寫給準備進越南的台灣品牌：開店、設公司、網站與行銷的實務經驗</p>
+      <h1>越南市場觀察</h1>
+      <p class="lead">寫給準備進越南的品牌：開店、設公司、網站與行銷的實務經驗</p>
     </div>
   </section>
   <section>
     <div class="narrow">
       {posts.length === 0 ? (
-        <p class="muted">文章整理中，有問題可以先<a href="/contact-us/">聯絡我們</a>。</p>
+        <p class="muted">內容整理中，有問題可以先<a href="/contact-us/">聯絡我們</a>。</p>
       ) : (
         <ul class="post-list">
           {posts.map((p) => (

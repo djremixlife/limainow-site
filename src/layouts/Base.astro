@@ -17,9 +17,9 @@ const fullTitle = noSuffix ? title : `${title}｜${site.fullName}`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL(image, site.url).href;
 const path = Astro.url.pathname;
-// 有公開文章才在選單和頁尾放「文章」（12/12 Andy：先寫 1～2 篇再開）
+// 有公開文章才在選單和頁尾放「越南觀察」（12/12 Andy：先寫 1～2 篇再開；「文章」兩字 Andy 覺得怪，改名）
 const hasPosts = (await getCollection('blog', (p) => !p.data.draft)).length > 0;
-const navItems = hasPosts ? [...nav, { href: '/blog/', label: '文章' }] : nav;
+const navItems = hasPosts ? [...nav, { href: '/blog/', label: '越南觀察' }] : nav;
 
 const orgLd = {
   '@context': 'https://schema.org',
